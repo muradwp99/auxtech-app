@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces — deep navy (Auxtech palette) */
+  --bg: #00102b;
+  --bg-2: #001840;
+  --surface: #0a2150;
+  --surface-2: #102a71;
+
+  /* Brand */
+  --navy: #102a71;
+  --navy-2: #1c3d8f;
+
+  /* Accent — gold (Auxtech palette) */
+  --accent: #f5c400;
+  --accent-2: #ffdc5f;
+  --accent-soft: rgba(245, 196, 0, 0.14);
+
+  /* Text — cream */
+  --cream: #fffdf0;
+  --text: #f3f3e7;
+  --muted: #93a3c9;
+  --line: rgba(255, 253, 240, 0.12);
+  --line-soft: rgba(255, 253, 240, 0.06);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+
+  --font-display: var(--font-dm-sans);
+  --font-sans: var(--font-inter);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-display {
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: #001029;
+}
+
+/* Subtle grid + glow backdrop */
+.bg-grid {
+  background-image: linear-gradient(
+      to right,
+      var(--line-soft) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.6px rgba(255, 253, 240, 0.32);
+}
+
+.text-outline-soft {
+  color: transparent;
+  -webkit-text-stroke: 1.3px rgba(255, 253, 240, 0.16);
+}
+
+.glow-accent {
+  text-shadow: 0 0 28px rgba(245, 196, 0, 0.4);
+}
+
+.pill {
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 240, 0.03);
+  backdrop-filter: blur(6px);
+  transition: all 0.25s ease;
+}
+.pill:hover {
+  border-color: var(--accent);
+  color: var(--accent-2);
+  box-shadow: 0 0 0 1px rgba(245, 196, 0, 0.25),
+    0 8px 30px -12px rgba(245, 196, 0, 0.5);
+}
+
+.btn-accent {
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  color: #001029;
+  box-shadow: 0 10px 30px -10px rgba(245, 196, 0, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-accent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px -10px rgba(245, 196, 0, 0.7);
+}
+
+.btn-ghost {
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 240, 0.02);
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent-2);
+  transform: translateY(-2px);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1c3d8f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---- client marquee ---- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+  will-change: transform;
+}
+.marquee-pause:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* ---- custom cursor ---- */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  body a,
+  body button,
+  body [role="button"] {
+    cursor: none;
+  }
+}
+
+.cursor-ring,
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 9999px;
+  transform: translate3d(-50%, -50%, 0);
+  mix-blend-mode: screen;
+  will-change: transform, width, height;
+}
+.cursor-ring {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 18px rgba(245, 196, 0, 0.5);
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease,
+    border-color 0.2s ease;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-2);
+  box-shadow: 0 0 10px rgba(245, 196, 0, 0.9);
+}
+.cursor-ring.is-hover {
+  width: 64px;
+  height: 64px;
+  background: rgba(245, 196, 0, 0.12);
+  border-color: var(--accent-2);
+}
